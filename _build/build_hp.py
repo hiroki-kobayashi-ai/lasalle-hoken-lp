@@ -15,24 +15,25 @@ HOKEN = "https://hoken.lasalle2023.com/ninchisho/?src=lsp_hp#soudan"
 CYBER = "https://hoken.lasalle2023.com/cyber/?src=lsp_hp"
 KJ = "https://kobayashijuku.co.jp/?src=lsp_hp"
 GA = "G-ERPXVZ39RD"
+COLS = []
 I = "img/"
 
 def ga():
     return f'''<script>(function(){{var q=new URLSearchParams(location.search),n=q.get("nostat");try{{if(n==="1")localStorage.setItem("lp_nostat","1");if(n==="0")localStorage.removeItem("lp_nostat");if(localStorage.getItem("lp_nostat")==="1")return;}}catch(e){{}}
 var s=document.createElement("script");s.async=1;s.src="https://www.googletagmanager.com/gtag/js?id={GA}";document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){{dataLayer.push(arguments)}};gtag("js",new Date());gtag("config","{GA}",{{page_group:"lasalle_hp",src:q.get("src")||undefined}});}})();</script>'''
 
-def page(fn, title, desc, body, robots="noindex"):
+def page(fn, title, desc, body, robots="index,follow"):
     h = f'''<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{title}</title><meta name="description" content="{desc}"><meta name="robots" content="{robots}">
+<title>{title}</title><meta name="description" content="{desc}"><meta name="robots" content="{robots}"><link rel="canonical" href="https://lasalle2023.com/{"" if fn=="index.html" else fn}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:image" content="{I}MV.png">
 <link rel="icon" href="{I}logo.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=1">{ga()}
+<link rel="stylesheet" href="style.css?v=2">{ga()}
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"Organization","name":"ラサール＆パートナーズ株式会社","url":"https://lasalle2023.com/","telephone":"{TEL}","email":"{MAIL}","address":{{"@type":"PostalAddress","postalCode":"062-0932","addressRegion":"北海道","addressLocality":"札幌市豊平区","streetAddress":"平岸2条5丁目2番19号"}}}}</script>
 </head><body>
 <header class="hd"><a class="logo" href="index.html"><img src="{I}logo-header.png" alt="La Salle &amp; Partners　ラサール＆パートナーズ株式会社"></a>
 <input type="checkbox" id="mn"><label for="mn" class="mnb" aria-label="メニュー"><i></i></label>
-<nav class="nv"><a href="index.html#work">業務</a><a href="index.html#finance">資金繰り・融資</a><a href="index.html#insurance">保険</a><a href="index.html#case">ケース</a><a href="index.html#company">会社概要</a><a href="policy.html">勧誘方針等</a></nav>
+<nav class="nv"><a href="index.html#work">業務</a><a href="index.html#finance">資金繰り・融資</a><a href="index.html#insurance">保険</a><a href="index.html#case-ai">AI導入</a><a href="column/index.html">コラム</a><a href="index.html#case">ケース</a><a href="index.html#company">会社概要</a><a href="policy.html">勧誘方針等</a></nav>
 <a class="tl" href="{TELH}" data-ev="tel">TEL:{TEL}</a><a class="ct" href="contact.html">CONTACT</a></header>
 <main>{body}</main>
 <footer class="ft"><div class="w">
@@ -54,15 +55,25 @@ WORK = [
  ("2", "top-work-photo2.png", "事業承継コンサルティング", "事業承継は、現在運営している事業を他者に引き継ぐ過程を指します。専門的な視点から、事業の承継が円滑に進むように、手続きに関するあらゆるアドバイスとサポートを提供します。相続対策・不動産の活用（宅地建物取引士が対応）もご相談いただけます。", ""),
  ("3", "top-work-photo3.png", "営業コンサルティング", "営業戦略の策定、営業プロセスやノウハウの可視化・標準化、研修プログラムの提供、人脈の紹介、リードの獲得、資料作成など、広範で包括的な営業に関連する支援を行います。", ""),
  ("4", "top-work-photo4.png", "WEB制作（求人・集客支援）", "ホームページ・LP・求人ページ・動画の制作は、グループ会社の有限会社小林塾がお引き受けしています。デザインだけでなく、集客・採用につながる仕組みづくりまでご相談ください。", f'<a class="lk" href="{KJ}" target="_blank" rel="noopener">有限会社小林塾のサイトへ</a>'),
+ ("6", "gallery2.jpg", "中小企業へのAI導入支援", "ChatGPT・Claudeなどの生成AIを、見積・メール・議事録・SNS投稿・営業リスト・経理の下ごしらえといった日々の仕事に組み込む支援は、グループ会社の有限会社小林塾がお引き受けします（社長向けの実務講座「AI社長塾」もあります）。財務や営業のご相談と合わせて、当社が窓口になってご紹介します。", f'<a class="lk" href="#case-ai">ケーススタディを見る</a>　<a class="lk" href="{KJ}" target="_blank" rel="noopener">有限会社小林塾のサイトへ</a>'),
  ("5", "top-work-photo5.png", "保険代理店", "時代の変化に伴い、企業、経営者、従業員を脅かすリスクが日々変化しています。現在ご加入の保険で企業に致命傷を与えうるリスクを回避できるのか、企業経営者ならではの目線で企業保険、経営者保険などをご提案させていただきます。個人の保険のご相談も承ります。", '<a class="lk" href="policy.html">勧誘方針・個人情報に関して</a>'),
 ]
 
 def build_index():
-    work = "".join(f'''<article class="wk rv"><div class="ph"><img loading="lazy" src="{I}{img}" alt=""><span class="no">0{n}</span></div><div class="tx"><h3>{t}</h3><p>{d}</p>{x}</div></article>''' for n, img, t, d, x in WORK)
-    case = [("case_1.jpg", "いい銀行との付き合い方", "<p>銀行と効果的に連携するためには、企業は自身の規模や事業の性格に合った銀行を選択することが重要です。</p><p>企業が成長しているにもかかわらず、大規模な資金調達が必要な場合に小規模な信用金庫からの融資を受けるのは効率的ではありません。企業の規模が拡大するにつれて必要な資金も増大します。例えば2億円の融資が必要な場合、小さな信用金庫では取引が煩雑になり、決済に時間がかかる可能性があります。そのため、メガバンク、地方銀行、信用金庫などの金融機関の特性を理解し、どの融資先が企業に最適かを判断することが鍵となります。</p>"),
-            ("case2.jpg", "自分が銀行でいくら借りれるか", "<p>日本政策金融公庫や銀行の融資制度では、「融資限度額」と呼ばれる上限が設定されています。たとえば日本政策金融公庫の創業向けの「新規開業・スタートアップ支援資金」（旧・新創業融資制度は2024年3月に廃止）の融資限度額は7,200万円（うち運転資金4,800万円）です。ただし、この融資限度額全額を誰もが利用できるわけではありません。個々の事業計画や経済状況に応じて「借入限度枠」が設定され、実際に借りることができる金額は300万円や1,000万円など様々です。</p><p>よい審査結果を得るためには、自分や事業に合った借入限度枠内で申し込むことが重要です。自身にとって適切な借入限度枠を見極めることが成功の鍵となります。</p><p class=\"nt\">※2026年11月確認。制度の名称・限度額は改正されることがあります。最新の内容は<a href=\"https://www.jfc.go.jp/n/finance/search/01_sinkikaigyou_m.html\" target=\"_blank\" rel=\"noopener\">日本政策金融公庫</a>でご確認ください。</p><p><a class=\"lk\" href=\"#finance\">銀行に相談する前に、うちの資金繰りを整理したい方へ</a></p>"),
-            ("case3.jpg", "金融機関から信用を得るには", "<p>融資を継続的に受けるためには、金融機関との信用を築く必要があります。</p><p>信用を構築するためには、定期的な資料提出と決算説明が非常に重要です。具体的には、「融資3点セット（実態BS・資金繰表・銀行別借入残高表）」と呼ばれる資料の提出と、支店長への決算報告です。</p>")]
-    cases = "".join(f'<article class="cs rv"><img loading="lazy" src="{I}{im}" alt=""><h3>{t}</h3>{b}</article>' for im, t, b in case)
+    WK = sorted(WORK, key=lambda x: {"1":1,"2":2,"3":3,"6":4,"4":5,"5":6}[x[0]])
+    WK = [(str(i+1),)+tuple(w[1:]) for i, w in enumerate(WK)]
+    work = "".join(f'''<article class="wk rv"><div class="ph"><img loading="lazy" src="{I}{img}" alt=""><span class="no">0{n}</span></div><div class="tx"><h3>{t}</h3><p>{d}</p>{x}</div></article>''' for n, img, t, d, x in WK)
+    case = [
+     ("case-cf", "case_1.jpg", "資金繰り・融資", "銀行に相談する前に、資金繰り表を1枚つくる",
+      "<p>「来月の支払いが厳しいので、銀行に相談したい」。このときに金融機関が最初に見たいのは、決算書よりも<b>この先数か月のお金の出入り</b>です。</p><p>当社では、まず直近の決算書と借入れの一覧をお預かりし、月ごとの入金・支払い・返済を並べた資金繰り表を一緒に作ります。足りなくなる月と金額が見えると、「いつ・いくら・何に使うお金を借りたいのか」を銀行に説明できるようになります。あわせて「融資3点セット（実態BS・資金繰表・銀行別借入残高表）」をそろえておくと、継続的な取引の信用づくりにもつながります。</p>"),
+     ("case-bank", "case2.jpg", "資金繰り・融資", "創業・事業拡大の融資は、どこに相談するか",
+      "<p>メガバンク・地方銀行・信用金庫・日本政策金融公庫は、得意な融資の規模や地域、創業期への姿勢がそれぞれ違います。事業の規模に合わない金融機関に申し込むと、手続きが長引いたり、希望額に届かなかったりします。</p><p>創業期であれば、日本政策金融公庫の「新規開業・スタートアップ支援資金」（融資限度額7,200万円、うち運転資金4,800万円）のような制度もあります。ただし限度額まで誰でも借りられるわけではなく、事業計画や自己資金に応じた「借入れできる枠」の中で申し込むことが大切です。元・信用金庫支店長の目線で、どこに・いくら相談するのがよいかを一緒に整理します。</p><p class=\"nt\">※制度の内容は2026年11月に確認したものです。最新の内容は<a href=\"https://www.jfc.go.jp/\" target=\"_blank\" rel=\"noopener\">日本政策金融公庫</a>でご確認ください。融資の可否・条件は各金融機関が判断します。</p>"),
+     ("case-hosho", "case3.jpg", "財務", "経営者保証を外すために、今からできること",
+      "<p>会社の借入れに社長個人が保証人になっていると、事業承継や新しい挑戦の足かせになることがあります。「経営者保証に関するガイドライン」では、保証に頼らない融資の目安として、<b>法人と経営者個人の資産・お金の区分</b>、<b>財務基盤の強化</b>、<b>金融機関への適時・適切な情報開示</b>が挙げられています。</p><p>当社では、役員との貸し借りの整理や試算表の定期提出など、金融機関から見て「保証がなくても貸せる会社」に近づくための準備を、決算書を見ながら一緒に進めます。</p>"),
+     ("case-ai", "gallery2.jpg", "AI導入支援", "社員を増やす前に、AIに任せられる仕事を探す",
+      "<p>「人が足りない」と感じたとき、すぐに採用する前に、毎日くり返している仕事の中にAIに任せられるものがないかを見直します。たとえば、見積書やメールの下書き、会議メモのまとめ、SNSの投稿文、営業先リストの整理、経理の仕訳の下ごしらえなどです。</p><p>当グループ自身も少人数で、AIを使って動画・ホームページ・営業・経理を回しています。導入では「お客さまの個人情報はAIに入れない」といった社内ルールづくりから始め、効果が出た仕事から順に広げます。AI導入のお手伝いは、グループ会社の有限会社小林塾がお引き受けします（社長向けの実務講座「AI社長塾」もあります）。</p>"),
+    ]
+    cases = "".join(f'<article class="cs rv" id="{cid}"><img loading="lazy" src="{I}{im}" alt=""><span class="ctg">{tg}</span><h3>{t}</h3>{b}</article>' for cid, im, tg, t, b in case)
     gal = "".join(f'<img loading="lazy" src="{I}{g}" alt="">' for g in ["gallery1.jpg", "gallery.jpg", "gallery2.jpg", "gallery3.jpg"])
     body = f'''
 <section class="mv" style="background-image:url({I}MV.png)"><div class="mvi"><img class="mk" src="{I}logo.png" alt=""><h1 class="vh">ラサール＆パートナーズ株式会社｜信頼と専門性で 成功のパートナーシップを築く</h1>
@@ -86,14 +97,16 @@ def build_index():
 <a class="ic rv" href="{CYBER}" target="_blank" rel="noopener" data-ev="to_cyber"><span>個人事業主・法人のお客さま</span><b>事業のリスク対策</b><p>サイバー・情報漏えい対策、賠償、休業、役員・従業員の保障など、事業を守る備え。</p><i>相談ページを見る →</i></a>
 </div><p class="pl rv"><a href="policy.html">勧誘方針・お客さま本位の業務運営・取扱保険会社はこちら</a></p></div></section>
 
-<section class="sec cse" id="case"><div class="w">{ttl("CASE","ケーススタディ", True)}<div class="css">{cases}</div></div></section>
+<section class="sec cse" id="case"><div class="w">{ttl("CASE","ケーススタディ｜よくあるご相談と考え方", True)}<div class="css">{cases}</div></div></section>
 
 <section class="msg" style="background-image:url({I}message-bg-img.jpg)"><div class="w"><div class="mb rv"><h2><span>MESSAGE</span>専門知識と革新的なアプローチでビジネスをサポート</h2>
 <p>私たちは、お客様の成功を共に築くため、確かな専門知識と革新的なアプローチでビジネスをサポートします。</p>
-<p>お客様の成長と繁栄を支えるために、財務・資金繰り、事業承継、営業、保険の分野で包括的なコンサルティングとサービスをご提供します。WEB制作はグループ会社の有限会社小林塾と連携してお引き受けします。</p>
+<p>お客様の成長と繁栄を支えるために、財務・資金繰り、事業承継、営業、AI導入、保険の分野で包括的なコンサルティングとサービスをご提供します。WEB制作はグループ会社の有限会社小林塾と連携してお引き受けします。</p>
 <p>当社はクライアントのニーズを理解し、柔軟で効果的なソリューションを提供します。業界の最新動向を把握し、お客様のビジネスに合わせた戦略的なサポートをして、お客様の成功のパートナーとして、信頼性と専門性を追求し続けます。</p></div></div></section>
 
 <section class="sec bl" id="gallery"><div class="w">{ttl("GALLERY","働く自分をイメージ", True)}</div><div class="gl rv">{gal}</div></section>
+
+<section class="sec" id="column"><div class="w">{ttl("COLUMN","副社長コラム｜資金繰り・銀行融資・補助金")}<p class="ld rv">元・信用金庫支店長の目線で、融資の実情や資金繰り、補助金の話題を週2回ほどお届けします。</p>{col_cards(COLS[:3])}<p class="pl rv"><a href="column/index.html">コラム一覧を見る →</a></p></div></section>
 
 <section class="sec gy" id="company"><div class="w">{ttl("COMPANY","会社概要")}
 <table class="co rv">
@@ -103,14 +116,14 @@ def build_index():
 <tr><th>所在地</th><td>〒062-0932 北海道札幌市豊平区平岸2条5丁目2番19号</td></tr>
 <tr><th>TEL</th><td><a href="{TELH}">{TEL}</a>（月曜日〜金曜日 9時〜18時）</td></tr>
 <tr><th>MAIL</th><td><a href="mailto:{MAIL}">{MAIL}</a></td></tr>
-<tr><th>業務内容</th><td>財務・経理コンサルティング（資金調達支援、資金繰り・融資相談、経営者保証の取り外し、財務体質改善、記帳代行）<br>事業承継コンサルティング（M&amp;A、相続対策、不動産活用）<br>営業コンサルティング（営業力アップ、業務改善）<br>保険代理店（生命保険・損害保険）<br>WEB制作（求人・集客支援）：グループ会社 有限会社小林塾と連携</td></tr>
+<tr><th>業務内容</th><td>財務・経理コンサルティング（資金調達支援、資金繰り・融資相談、経営者保証の取り外し、財務体質改善、記帳代行）<br>事業承継コンサルティング（M&amp;A、相続対策、不動産活用）<br>営業コンサルティング（営業力アップ、業務改善）<br>中小企業へのAI導入支援（グループ会社 有限会社小林塾がお引き受け）<br>保険代理店（生命保険・損害保険）<br>WEB制作（求人・集客支援）：グループ会社 有限会社小林塾と連携</td></tr>
 <tr><th>取扱保険会社</th><td>生命保険：エヌエヌ生命保険／オリックス生命保険／アクサ生命保険／マニュライフ生命保険／第一ネオ生命／メットライフ生命保険／日本生命保険／はなさく生命保険<br>損害保険：損害保険ジャパン／あいおいニッセイ同和損害保険<br><a href="policy.html#companies">比較推奨販売の方針はこちら</a></td></tr>
 <tr><th>設立</th><td>2023年12月</td></tr>
 <tr><th>法人番号</th><td>1430001090582</td></tr>
 <tr><th>グループ会社</th><td><a href="{KJ}" target="_blank" rel="noopener">有限会社小林塾</a>（AI動画・ホームページ制作・営業支援）</td></tr>
 </table><div class="cta rv"><a class="bt" href="contact.html">お問い合わせはこちら</a></div></div></section>
 '''
-    page("index.html", "ラサール＆パートナーズ株式会社｜札幌の資金繰り・融資相談、事業承継、保険代理店", "札幌市豊平区のラサール＆パートナーズ株式会社。元信用金庫支店長による資金繰り・融資相談、財務・事業承継・営業コンサルティング、保険代理店（生命保険・損害保険）。", body)
+    page("index.html", "ラサール＆パートナーズ株式会社｜札幌の資金繰り・融資相談、事業承継、保険代理店", "札幌市豊平区のラサール＆パートナーズ株式会社。元信用金庫支店長による資金繰り・融資相談、財務・事業承継・営業コンサルティング、中小企業へのAI導入支援、保険代理店（生命保険・損害保険）。", body)
 
 POL = None
 def policy_html():
@@ -210,6 +223,68 @@ def build_contact():
 f.addEventListener("submit",function(e){{e.preventDefault();var t=f.type.options[f.type.selectedIndex].text;var b="お名前："+f.nm.value+"\\n会社名・屋号："+f.co.value+"\\nご希望の返信方法："+f.via.value+"\\n電話番号："+f.tel.value+"\\nお問い合わせ項目："+t+"\\n\\n"+f.msg.value;try{{if(window.gtag)gtag("event","mail_form",{{type:t}});}}catch(_){{}}location.href="mailto:{MAIL}?subject="+encodeURIComponent("【HPお問い合わせ】"+t)+"&body="+encodeURIComponent(b);}});}})();</script>'''
     page("contact.html", "お問い合わせ｜ラサール＆パートナーズ株式会社", "ラサール＆パートナーズ株式会社へのお問い合わせ。LINE・電話 050-3696-4531・メール。", body)
 
+import glob
+COLDIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "columns")
+COLUMN_BY = "文：ラサール＆パートナーズ 副社長コラム編集部"
+
+def md2html(t):
+    out, ul = [], False
+    for line in t.strip().split("\n"):
+        l = line.rstrip()
+        if l.startswith("- "):
+            if not ul: out.append("<ul>"); ul = True
+            out.append("<li>" + html.escape(l[2:]) + "</li>"); continue
+        if ul: out.append("</ul>"); ul = False
+        if not l: continue
+        if l.startswith("## "): out.append("<h2>" + html.escape(l[3:]) + "</h2>")
+        else: out.append("<p>" + html.escape(l) + "</p>")
+    if ul: out.append("</ul>")
+    return "\n".join(out)
+
+def load_cols():
+    cols = []
+    for f in sorted(glob.glob(os.path.join(COLDIR, "*.md")), reverse=True):
+        raw = open(f, encoding="utf-8").read()
+        _, fm, body = raw.split("---", 2)
+        meta = dict(l.split(": ", 1) for l in fm.strip().split("\n") if ": " in l)
+        meta["slug"] = os.path.basename(f)[:-3]; meta["body"] = body
+        cols.append(meta)
+    return cols
+
+def col_cards(cols, pre=""):
+    return '<div class="cls">' + "".join(f'<a class="cl rv" href="{pre}column/{c["slug"]}.html"><span class="ctg">{html.escape(c["tag"])}</span><b>{html.escape(c["title"])}</b><time>{c["date"].replace("-", ".")}</time></a>' for c in cols) + '</div>'
+
+def build_columns():
+    cols = load_cols()
+    os.makedirs(os.path.join(ROOT, "column"), exist_ok=True)
+    for c in cols:
+        body = f'''<section class="sub"><div class="w"><p class="en">COLUMN</p><p class="bc"><a href="../index.html">トップ</a> ／ <a href="index.html">副社長コラム</a></p><h1>{html.escape(c["title"])}</h1><p class="meta"><time>{c["date"].replace("-", ".")}</time>　{html.escape(c["tag"])}　{COLUMN_BY}</p></div></section>
+<section class="sec doc art"><div class="w">{md2html(c["body"])}
+<div class="cbox"><b>資金繰り・融資のご相談</b><p>元・信用金庫支店長の副社長が、決算書と資金繰りを一緒に確認します。ご相談は無料です。</p><a class="bt" href="../contact.html?type=finance">資金繰り・融資の相談をする</a><a class="bt ln" href="{LINE}" target="_blank" rel="noopener" data-ev="line_column">LINEで相談</a></div>
+<h2>ほかのコラム</h2>{col_cards([x for x in cols if x["slug"]!=c["slug"]][:4], "../")}</div></section>
+<script type="application/ld+json">{{"@context":"https://schema.org","@type":"Article","headline":"{c["title"]}","datePublished":"{c["date"]}","publisher":{{"@type":"Organization","name":"ラサール＆パートナーズ株式会社"}}}}</script>'''
+        page_sub(f"column/{c['slug']}.html", f"{c['title']}｜副社長コラム｜ラサール＆パートナーズ株式会社", c["desc"], body)
+    idx = f'''<section class="sub"><div class="w"><p class="en">COLUMN</p><h1>副社長コラム｜資金繰り・銀行融資・補助金</h1><p>元・信用金庫支店長の目線で、銀行・信用金庫の融資の実情、資金繰り、補助金などの話題を取り上げます。週2回ほど更新します。</p></div></section>
+<section class="sec"><div class="w">{col_cards(cols, "../")}</div></section>'''
+    page_sub("column/index.html", "副社長コラム｜資金繰り・銀行融資・補助金｜ラサール＆パートナーズ株式会社", "元・信用金庫支店長の副社長が、銀行・信用金庫の融資の実情、資金繰り、補助金などを解説するコラム。", idx)
+    return cols
+
+def page_sub(fn, title, desc, body):
+    page(fn, title, desc, body)
+    pth = os.path.join(ROOT, fn)
+    h = open(pth, encoding="utf-8").read()
+    h = re.sub(r'(href|src)="(?!https?:|#|mailto:|tel:|\.\./|data:)([^"]+)"', lambda m: f'{m.group(1)}="../{m.group(2)}"', h)
+    h = h.replace('url(img/', 'url(../img/')
+    open(pth, "w", encoding="utf-8").write(h)
+
+def build_seo(cols):
+    urls = ["", "policy.html", "contact.html", "column/index.html"] + [f"column/{c['slug']}.html" for c in cols]
+    sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>https://lasalle2023.com/{u}</loc></url>" for u in urls) + "</urlset>\n"
+    open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8").write(sm)
+    open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8").write("User-agent: *\nAllow: /\nSitemap: https://lasalle2023.com/sitemap.xml\n")
+    os.makedirs(os.path.join(ROOT, "contact"), exist_ok=True)
+    open(os.path.join(ROOT, "contact", "index.html"), "w", encoding="utf-8").write('<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="canonical" href="https://lasalle2023.com/contact.html"><script>location.replace("../contact.html"+location.search)</script><meta http-equiv="refresh" content="0;url=../contact.html"><a href="../contact.html">お問い合わせページへ</a>')
+
 if __name__ == "__main__":
-    build_index(); build_policy(); build_contact()
+    cols = build_columns(); COLS[:] = cols; build_index(); build_policy(); build_contact(); build_seo(cols)
     print("ok")
