@@ -1,0 +1,28 @@
+name: 会社HPの画像を旧HPから取り込む
+on:
+  workflow_dispatch:
+  push:
+    paths: [hp/assets.txt]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: download
+        run: |
+          mkdir -p hp/img
+          while read -r url name; do
+            [ -z "$url" ] && continue
+            [ -f "hp/img/$name" ] && continue
+            enc=$(python3 -c "import sys,urllib.parse;print(urllib.parse.quote(sys.argv[1],safe=':/'))" "$url")
+            curl -fsSL -A "Mozilla/5.0" "$enc" -o "hp/img/$name" || echo "失敗: $url"
+          done < hp/assets.txt
+          ls -la hp/img
+      - name: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898+github-actions[bot]@users.noreply.github.com"
+          git add hp/img
+          git diff --cached --quiet || (git commit -m "会社HPの画像を旧HPから取り込み" && git push)
