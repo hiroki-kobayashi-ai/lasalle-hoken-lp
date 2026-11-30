@@ -30,7 +30,7 @@ def page(fn, title, desc, body, robots="noindex"):
 <link rel="stylesheet" href="style.css?v=1">{ga()}
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"Organization","name":"ラサール＆パートナーズ株式会社","url":"https://lasalle2023.com/","telephone":"{TEL}","email":"{MAIL}","address":{{"@type":"PostalAddress","postalCode":"062-0932","addressRegion":"北海道","addressLocality":"札幌市豊平区","streetAddress":"平岸2条5丁目2番19号"}}}}</script>
 </head><body>
-<header class="hd"><a class="logo" href="index.html"><img src="{I}logo-header.png" alt="La Salle &amp; Partners" onerror="this.style.display='none'"><span>La Salle &amp; Partners</span></a>
+<header class="hd"><a class="logo" href="index.html"><img src="{I}logo-header.png" alt="La Salle &amp; Partners　ラサール＆パートナーズ株式会社"></a>
 <input type="checkbox" id="mn"><label for="mn" class="mnb" aria-label="メニュー"><i></i></label>
 <nav class="nv"><a href="index.html#work">業務</a><a href="index.html#finance">資金繰り・融資</a><a href="index.html#insurance">保険</a><a href="index.html#case">ケース</a><a href="index.html#company">会社概要</a><a href="policy.html">勧誘方針等</a></nav>
 <a class="tl" href="{TELH}" data-ev="tel">TEL:{TEL}</a><a class="ct" href="contact.html">CONTACT</a></header>
@@ -65,7 +65,7 @@ def build_index():
     cases = "".join(f'<article class="cs rv"><img loading="lazy" src="{I}{im}" alt=""><h3>{t}</h3>{b}</article>' for im, t, b in case)
     gal = "".join(f'<img loading="lazy" src="{I}{g}" alt="">' for g in ["gallery1.jpg", "gallery.jpg", "gallery2.jpg", "gallery3.jpg"])
     body = f'''
-<section class="mv" style="background-image:url({I}MV.png)"><div class="mvi"><img class="mk" src="{I}logo.png" alt="" onerror="this.style.display='none'"><p class="en">La Salle &amp; Partners</p><h1>信頼と専門性で<br>成功のパートナーシップを築く</h1>
+<section class="mv" style="background-image:url({I}MV.png)"><div class="mvi"><img class="mk" src="{I}logo.png" alt=""><h1 class="vh">ラサール＆パートナーズ株式会社｜信頼と専門性で 成功のパートナーシップを築く</h1>
 <div class="mvb"><a class="ent" href="{CYBER}" target="_blank" rel="noopener" data-ev="mv_houjin"><small>休業・賠償・情報漏えい</small>法人・お店の保険</a><a class="ent" href="#finance" data-ev="mv_finance"><small>銀行に相談する前の整理</small>資金繰り・銀行融資</a><a class="ent" href="{HOKEN}" target="_blank" rel="noopener" data-ev="mv_kojin"><small>医療・がん・認知症・車・家</small>個人・ご家族の保険</a></div><p class="mvn">会社のお金と保険、どちらもご相談いただけます。ご相談は無料です。</p></div></section>
 
 <section class="sec gy" id="work"><div class="w">{ttl("WORK","業務について")}<div class="wks">{work}</div></div></section>
