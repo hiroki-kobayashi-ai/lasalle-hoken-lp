@@ -1,12 +1,13 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="ja">
-<head><meta name="robots" content="noindex">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex">
+<head><meta content="noindex" name="robots"/><script src="../../edition35.js"></script>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
+<meta content="noindex" name="robots"/>
 <title>30秒 保険チェック｜ラサール＆パートナーズ</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap">
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&amp;display=swap" rel="stylesheet"/>
 <style>
 /* 広告で来た方専用（65歳以上の男女を想定）。1画面1問・押すだけ・入力なし。本文20px・ボタン高さ64px以上 */
 :root{
@@ -109,185 +110,164 @@ footer .co{font-size:16px;color:var(--ink);font-weight:700}
 footer .small{font-size:13px}
 @media (prefers-reduced-motion:no-preference){.btn,.opt{transition:transform .1s ease}.btn:active,.opt:active{transform:scale(.98)}}
 </style>
-</head>
-<body>
+<link href="../../edition35.css" rel="stylesheet"/><link href="../../reading26.css" rel="stylesheet"/></head>
+<body class="ed ed-h reading26">
 <div class="wrap">
-  <header>
-    <div class="brand">ラサール＆パートナーズ<small>生命保険・損害保険を取り扱う総合代理店</small></div>
-    <button class="speak" type="button" id="speak" hidden aria-label="この画面の文字を読み上げる">🔊 読み上げ</button>
-  </header>
-
-  <main>
-    <p class="greet" id="greet" hidden></p>
-    <h1 id="h1">いまの保険、<br>いまの年齢に合っていますか？</h1>
-    <p class="nudge" id="nudge">確かめてみると、思っていたことと違うということがよくあります。この機会をご活用ください。</p>
-    <p class="lead" id="lead">3回押すだけで、確認したほうがよい点がその場でわかります。</p>
-    <ul class="promise"><li>押すだけ3問・お名前不要</li><li>相談は何度でも無料</li><li>しつこい電話・訪問はしません</li></ul>
-    <a class="btn btn-self btn-col self-top" id="neo-top" href="https://neofirst.co.jp/ent2/?param=6155300000" target="_blank" rel="noopener"><span class="self-tag">相談なしでOK</span><span>自分で見直してみる<span class="arw" aria-hidden="true">›</span></span><small>保険料を見るだけなら、申し込みにはなりません。<br>そのままご自分でお申し込みまでできます（第一ネオ生命・第一生命グループ）</small></a>
-
-    <div class="staff"><svg class="staff-ill" viewBox="0 0 64 64" role="img" aria-label="担当者のイラスト"><circle cx="32" cy="32" r="32" fill="var(--pine-soft)"/><circle cx="32" cy="25" r="11" fill="var(--pine)"/><path d="M12 56c3-11 11-17 20-17s17 6 20 17" fill="var(--pine)"/></svg><p><b>担当：小林 弘毅</b><br>2級FP技能士・証券外務員一種<br>大手生命保険会社で支社長を経験。FPの立場で公平に、あなたの保険を確認します。</p></div>
-
-    <section class="card" id="quiz" aria-live="polite">
-      <div class="step-head"><span id="step-no">質問 1 / 3</span><span>押すだけ</span></div>
-      <div class="bar" aria-hidden="true"><i id="bar"></i></div>
-
-      <div class="qs" data-q="1">
-        <p class="q">あなたのご年齢は？</p>
-        <div class="opts">
-          <button class="opt" type="button" data-v="40代以下">40代以下</button>
-          <button class="opt" type="button" data-v="50代">50代</button>
-          <button class="opt" type="button" data-v="60代前半">60代前半</button>
-          <button class="opt" type="button" data-v="60代後半">60代後半</button>
-          <button class="opt" type="button" data-v="70代">70代</button>
-          <button class="opt" type="button" data-v="80代以上">80代以上</button>
-        </div>
-      </div>
-
-      <div class="qs" data-q="2" hidden>
-        <p class="q">いちばん気がかりなことは？</p>
-        <div class="opts">
-          <button class="opt" type="button" data-v="入院・手術">入院・手術</button>
-          <button class="opt" type="button" data-v="がん">がん</button>
-          <button class="opt" type="button" data-v="介護・認知症">介護・認知症</button>
-          <button class="opt" type="button" data-v="家族に残すお金・お葬式">家族に残すお金・お葬式</button>
-          <button class="opt" type="button" data-v="老後のお金・資産づくり">老後のお金・資産づくり</button>
-          <button class="opt" type="button" data-v="特にない・わからない">特にない・わからない</button>
-        </div>
-        <button class="back" type="button" data-back="1">← ひとつ前に戻る</button>
-      </div>
-
-      <div class="qs" data-q="3" hidden>
-        <p class="q">いまの保険は？</p>
-        <div class="opts">
-          <button class="opt" type="button" data-v="10年以上前に入ったまま">10年以上前に入ったまま</button>
-          <button class="opt" type="button" data-v="10年以内に入った・見直した">10年以内に入った・見直した</button>
-          <button class="opt" type="button" data-v="入っていない">入っていない</button>
-          <button class="opt" type="button" data-v="わからない">わからない</button>
-        </div>
-        <button class="back" type="button" data-back="2">← ひとつ前に戻る</button>
-      </div>
-
-      <div class="result" id="result" hidden>
-        <h2>あなたの確認ポイント</h2>
-        <p class="you" id="you"></p>
-        <ol class="points" id="points"></ol>
-        <p class="extra" id="extra"></p>
-
-        <p class="bridge">この3つの点、あなたの保険ではどうなっているか、担当者が無料でお調べします。</p>
-        <div class="ctas">
-          <a class="btn btn-line btn-col js-line-result" id="line-result" href="https://lin.ee/5gJWVqG" target="_blank" rel="noopener">この結果を担当者に見てもらう（LINE・無料）<small>送信ボタンを押すだけ。返事を読んでから、続けるか決めて大丈夫です</small></a>
-          <a class="btn btn-tel btn-col" href="tel:05036964531">話して確かめたい方：電話で聞いてみる（無料）<small>5分だけでも大丈夫です。050-3696-4531（平日9時〜18時・時間外はLINEへ）</small></a>
-          <a class="btn btn-family btn-col" id="family-call" href="https://line.me/R/oaMessage/%40375swnrk/?%E5%AE%B6%E6%97%8F%E3%81%A8%E4%B8%80%E7%B7%92%E3%81%AB%E3%83%86%E3%83%AC%E3%83%93%E9%9B%BB%E8%A9%B1%E3%81%A7%E7%9B%B8%E8%AB%87%E3%81%97%E3%81%9F%E3%81%84%E3%81%A7%E3%81%99%E3%80%82%E5%B8%8C%E6%9C%9B%E3%81%AE%E6%97%A5%E6%99%82%EF%BC%9A" target="_blank" rel="noopener">ご家族と一緒にテレビ電話で聞く<small>ご自宅から。LINEで日時をご相談ください（無料）</small></a>
-          <a class="btn btn-self btn-col js-neo" id="neo" href="https://neofirst.co.jp/ent2/?param=6155300000" target="_blank" rel="noopener"><span class="self-tag">相談なしでOK</span><span>自分で見直してみる<span class="arw" aria-hidden="true">›</span></span><small>保険料を見るだけなら、申し込みにはなりません（第一ネオ生命・第一生命グループ）</small></a>
-        </div>
-        <p class="note"><b>相談しても、申し込まなくて大丈夫です。</b>こちらからしつこく電話することはありません。ご家族と一緒のご相談もできます。</p>
-        <button class="back" type="button" id="restart">← 最初から答え直す</button>
-      </div>
-    </section>
-
-    <section class="trust" aria-labelledby="trust-h">
-      <h3 id="trust-h">はじめての方へ</h3>
-      <ul>
-        <li>生命保険・損害保険を取り扱う総合代理店です。生命保険8社・損害保険2社を取り扱っています（2026年11月現在）。</li>
-        <li>大手生命保険会社で募集人として長く現場に立ち、支社長も務めた担当者が、直接お答えします。社内の表彰を10回受けた経験を活かし、FP（ファイナンシャルプランナー）の立場で公平に、あなたの保険を確認します。</li>
-        <li>LINE・電話・テレビ電話で、ご自宅から相談できます。</li>
-        <li>しつこい電話や訪問はしません。</li>
-      </ul>
-    </section>
-
-    <p class="more">あわせて：<a class="js-tokuten-pdf" href="/tokuten/hayawakari-2026.pdf" target="_blank" rel="noopener">「お金と制度の早わかり表 2026年版」（PDF・無料）</a></p>
-    <p class="more"><a href="/?src=ad_full" id="to-full">詳しい案内ページを見る（相談の方法・無料資料など）</a></p>
-  </main>
-
-  <footer>
-    <p class="co">ラサール＆パートナーズ株式会社</p>
-    <p>保険代理店（生命保険・損害保険）<br>〒062-0932 北海道札幌市豊平区平岸2条5丁目2番19号<br>電話 <a href="tel:05036964531">050-3696-4531</a><br>メール <a href="mailto:info@lasalle2023.com">info@lasalle2023.com</a></p>
-    <p><a href="https://lasalle2023.com/" target="_blank" rel="noopener">会社概要（ラサール＆パートナーズ株式会社 ホームページ）</a></p>
-
-    <h2>取扱保険会社</h2>
-    <p>生命保険：エヌエヌ生命保険／オリックス生命保険／アクサ生命保険／マニュライフ生命保険／第一ネオ生命／メットライフ生命保険／日本生命保険／はなさく生命保険<br>損害保険：損害保険ジャパン／あいおいニッセイ同和損害保険</p>
-    <p>取扱保険会社の商品でも、お取り扱いできない場合があります。</p>
-
-    <h2>保険商品のご案内にあたって（比較推奨販売の方針）</h2>
-    <p>当社は、保障分野ごとに、推奨する保険会社を定めています。推奨保険会社以外の商品をご希望の場合は、担当者または下記までお問い合わせください。</p>
-    <div class="rec">
-      <table>
-        <tr><th scope="row">生命保険・法人第一分野</th><td>エヌエヌ生命保険／オリックス生命保険／メットライフ生命保険／日本生命保険</td></tr>
-        <tr><th scope="row">生命保険・法人第三分野</th><td>オリックス生命保険／メットライフ生命保険</td></tr>
-        <tr><th scope="row">生命保険・個人第一分野</th><td>アクサ生命保険／オリックス生命保険／マニュライフ生命保険／メットライフ生命保険／日本生命保険／はなさく生命保険</td></tr>
-        <tr><th scope="row">生命保険・個人第三分野</th><td>オリックス生命保険／第一ネオ生命／メットライフ生命保険／日本生命保険／はなさく生命保険</td></tr>
-        <tr><th scope="row">損害保険</th><td>損害保険ジャパン／あいおいニッセイ同和損害保険</td></tr>
-      </table>
-    </div>
-    <p class="small">第一分野：死亡保険など　第三分野：医療保険・がん保険など</p>
-    <p><b>推奨理由</b><br>保険料水準・商品特性・お客さまサポート体制の充実等を鑑み、上記の推奨保険会社を分野ごとに選定しています。</p>
-    <p><b>インターネット上の募集について</b><br>インターネット上の非対面による募集については、インターネット申込のシステム提供がある保険会社の商品をご案内しております。該当の保険会社と商品は以下となります。<br>【生命保険】第一ネオ生命保険会社<br>＜取扱商品＞（1）ネオdeいりょう（2）ネオdeいりょう健康プロモート（3）ネオdeからだエール（4）認知症保険toスマイル（5）ネオdeがんちりょう（6）ネオde定期（7）ネオde３疾病サポート</p>
-
-    <h2>募集人の権限について</h2>
-    <p><b>生命保険</b><br>当社および当社の募集人は、お客さまと引受保険会社の保険契約締結の媒介を行います。告知受領権および保険契約締結の代理権はありません。</p>
-    <p><b>損害保険</b><br>当社は引受保険会社との委託契約に基づき、保険契約の締結、保険料の領収、保険料領収証の交付、契約の管理業務等の代理業務を行っております。当社とご締結いただいて有効に成立したご契約は、引受保険会社と直接契約されたものとなります。</p>
-
-    <details class="policy">
-      <summary>お客さま本位の業務運営に関する宣言</summary>
-      <p>当社は、金融庁「顧客本位の業務運営に関する原則」を採択し、お客さまの「最善の利益」を提供するべく、以下のとおり取り組むことを宣言します。</p>
-      <p><b>1. お客さま本位の業務運営を社内外に周知し、着実に実行するための取組み</b><br>お客さまの信頼を得るための営業活動・保全活動を行います。</p>
-      <p><b>2. お客さまに最適な商品・サービスをご提供するための取組み</b><br>お客さまの環境や属性を踏まえてニーズを注意深くヒアリングし、意向把握シートを用いて合致した商品をご提案します。パンフレットなどを用いて分かりやすい説明に努め、情報提供を行います。<br>適合性の原則に沿った高齢のお客さま、特定保険契約販売への対応（リスクの適切な説明）については、各保険会社の基準に従い、ご家族同席のうえで面談・ご提案を進めます。</p>
-      <p><b>3. お客さまへのアフターフォローを適切に行うための取組み</b><br>保険金・給付金の早急な支払いのため、保全手続きのweb給付請求の推進に努めます。<br>年に一度、お客さまへの訪問・コール等を行い、ご契約内容についてのご案内を行い、定期的にお客さまフォローを行います。</p>
-      <p><b>4. お客さまから寄せられた声を業務運営に生かすための取組み</b><br>苦情については保険会社へ即日報告・指示を受けつつ、対応は速やかに行います。苦情管理表にて対応進捗管理を行い、お客さまからご納得をいただけるよう優先してフォローを行います。<br>代理店内で速やかに再発防止策を検討し、保険会社へ報告を行います。</p>
-      <p><b>5. お客さま本位を推進するための社員教育、業績評価に関する取組み</b><br>高度なサービスを提供できる専門的な知識習得のための教育・研修、資格取得に努めます。</p>
-      <p><b>お客さま本位の業務運営のための成果指標（KPI）</b><br>早期脱落・失効契約：お客さまへの定期フォローを推進し、早期脱落・失効を防ぐ（目標 1.0%）<br>37か月継続率：お客さまサービスに努め、末永く生命保険を継続いただく（目標 95%）</p>
-      <p>2024年2月　ラサール＆パートナーズ株式会社</p>
-    </details>
-
-    <details class="policy">
-      <summary>勧誘方針</summary>
-      <p><b>1. コンプライアンスの徹底</b><br>法令等を遵守するとともに、社会一般の倫理・常識に従って勧誘・販売を行います。コンプライアンスの徹底のための態勢の維持・強化に努め、適切な勧誘・販売を行うための研修等を実施し、お客さまから信頼される人材の育成に努めます。</p>
-      <p><b>2. お客さまの情報の保護</b><br>お客さまの情報については、当社のプライバシーポリシーに則り、適正に取得し、厳重に管理します。</p>
-      <p><b>3. お客さま本位の勧誘・販売</b><br>お客さまのご意向、生命保険に関する知識、ご加入の状況、資産・収入等の状況に十分に配慮して勧誘・販売を行います。外貨建ての保険等、市場リスクを有する商品は、投資経験や知識、受け入れられるリスクの程度にも配慮し、十分にご説明します。未成年のお客さまを被保険者とする場合は、ご契約内容が適正か特に慎重に確認します。ご高齢のお客さまには、より丁寧に勧誘・販売を行います。お客さまにご迷惑をおかけする時間帯や場所、方法で勧誘・販売を行いません。</p>
-      <p><b>4. 重要事項についての説明</b><br>商品の仕組みや特徴等、ご判断に影響を与える重要事項を、正しくご理解いただけるようにご説明します。正しく告知いただけなかった場合には保険金・給付金等をお受け取りいただけない場合があることを十分にご説明します。説明には「契約概要」「注意喚起情報」等、法令・取扱保険会社および当社の規程に則った募集文書を使用します。</p>
-      <p><b>5. 誤解の防止</b><br>お客さまに誤解を与えないように、生命保険とその他の商品を明確に区別して取り扱います。</p>
-      <p><b>6. アフターフォロー</b><br>ご契約後もご安心いただくため、適切なアフターフォローに努めます。</p>
-      <p><b>7. 相談窓口</b><br>ご意見・ご要望がございましたら、当社担当者または下記までご連絡ください。</p>
-      <p><b>8. インターネット上の募集について</b><br>インターネット上の非対面による募集については、インターネット申込のシステム提供がある保険会社の商品をご案内しております。該当の保険会社は第一ネオ生命保険会社です。</p>
-    </details>
-
-    <details class="policy">
-      <summary>個人情報の取り扱い（プライバシーポリシー）</summary>
-      <p>当社は、個人情報の保護に関する法律その他の関連法令・ガイドライン等を遵守して、個人情報を適正に取り扱い、安全管理について適切な措置を講じます。</p>
-      <p><b>取得と利用目的</b><br>業務上必要な範囲で、適法で公正な手段により個人情報を取得し、保険会社から委託を受けた保険募集業務（各種商品やサービスの案内・提供・維持管理と、これに付随する業務）の遂行に必要な範囲で利用します。各保険会社の利用目的は、それぞれのホームページに記載されています。</p>
-      <p><b>取得する情報</b><br>氏名・生年月日・住所・性別・電話番号・職業・健康状態等を、ご記入いただいた書面のほか、電話・LINE等の通信手段を通じて取得します。健康状態などの配慮が必要な情報は、保険募集業務に必要な範囲に限って取り扱います。</p>
-      <p><b>安全管理</b><br>個人データの漏えい・滅失・毀損を防ぐため、取扱規程や実施体制を整え、十分なセキュリティ対策を講じます。</p>
-      <p><b>第三者への提供</b><br>法令に基づく場合など法令で認められた場合を除き、ご本人の同意なく第三者に個人データを提供しません。</p>
-      <p><b>取り扱いの委託</b><br>個人情報の取り扱いを外部に委託する場合は、委託先の管理体制を確認し、適切に監督します。</p>
-      <p><b>保存期間</b><br>利用目的の達成に必要な期間、または法令で定められた期間保存し、不要になった情報は速やかに削除します。</p>
-      <p><b>開示・訂正・利用停止等のご請求、お問い合わせ</b><br>ご本人であることを確認したうえで対応します。下記までご連絡ください。</p>
-      <p>ラサール＆パートナーズ株式会社　代表取締役 小林弘毅<br>北海道札幌市豊平区平岸二条五丁目2番19号</p>
-    </details>
-
-    <details class="policy">
-      <summary>反社会的勢力に対する基本方針</summary>
-      <p>当社は、反社会的勢力とは一切の関係を持たず、不当な要求には毅然として対応し、これを拒絶します。必要に応じて警察や弁護士等の外部専門機関と連携し、組織として対応します。</p>
-    </details>
-
-    <details class="policy">
-      <summary>ご意見・ご相談・苦情の窓口</summary>
-      <p><b>当社の窓口</b><br>ラサール＆パートナーズ株式会社<br>電話 <a href="tel:05036964531">050-3696-4531</a>（月曜日〜金曜日 9時〜18時）<br>メール info@lasalle2023.com<br>LINEでも受け付けています。</p>
-      <p>ご契約内容や保険金・給付金のお支払いについては、ご契約の保険会社の窓口にもご相談いただけます。</p>
-      <p><b>保険業界の相談窓口（指定紛争解決機関）</b><br>保険会社との間で問題が解決しない場合は、次の窓口をご利用いただけます。</p>
-      <p>生命保険：一般社団法人 生命保険協会「生命保険相談所」<br>電話 03-3286-2648（月曜日〜金曜日 9時〜17時、祝日・年末年始を除く）</p>
-      <p>損害保険：一般社団法人 日本損害保険協会「そんぽADRセンター」<br>電話 03-4332-5241（月曜日〜金曜日 9時15分〜17時、祝日・休日・年末年始を除く）</p>
-    </details>
-    <p style="margin-top:14px">このページは保険選びの入口のご案内です。個別の商品内容・保険料は、各保険会社の資料または相談時にご確認ください。</p>
-  </footer>
-
-<nav class="dock" aria-label="すぐに相談する">
-  <div class="in">
-    <a class="btn btn-tel btn-col" href="tel:05036964531">📞 電話で聞く<small>平日9〜18時</small></a>
-    <a class="btn btn-line btn-col" href="https://lin.ee/5gJWVqG" target="_blank" rel="noopener">LINEで聞く<small>24時間OK・返信は平日</small></a>
-  </div>
+<header>
+<div class="brand">ラサール＆パートナーズ<small>生命保険・損害保険を取り扱う総合代理店</small></div>
+<button aria-label="この画面の文字を読み上げる" class="speak" hidden="" id="speak" type="button">🔊 読み上げ</button>
+</header>
+<main><figure class="edition-photo wide-intro"><img alt="面談に備えて資料を整理する様子（イメージ）" class="edshot" data-photo="G06" data-place="冒頭" decoding="async" fetchpriority="high" src="../../photo/G06.webp"/></figure>
+<p class="greet" hidden="" id="greet"></p>
+<h1 id="h1">いまの保険、<br/>いまの年齢に合っていますか？</h1>
+<p class="nudge" id="nudge">確かめてみると、思っていたことと違うということがよくあります。この機会をご活用ください。</p>
+<p class="lead" id="lead">3回押すだけで、確認したほうがよい点がその場でわかります。</p>
+<ul class="promise"><li>押すだけ3問・お名前不要</li><li>相談は何度でも無料</li><li>しつこい電話・訪問はしません</li></ul>
+<a class="btn btn-self btn-col self-top topic26" href="https://neofirst.co.jp/ent2/?param=6155300000" id="neo-top" rel="noreferrer noopener" target="_blank"><svg aria-hidden="true" class="pict26" data-kind="shield" fill="none" focusable="false" height="46" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.35" viewbox="0 0 48 48" width="46"><path d="M24 4Q16 9 6 10v12Q6 35 24 44q18-9 18-22V10Q32 9 24 4Z"></path><path class="accent26" d="M15 23l6 6 12-13"></path></svg><span class="self-tag">相談なしでOK</span><span>自分で見直してみる<span aria-hidden="true" class="arw">›</span></span><small>保険料を見るだけなら、申し込みにはなりません。<br/>そのままご自分でお申し込みまでできます（第一ネオ生命・第一生命グループ）</small></a>
+<div class="staff"><img alt="見本を手に進める商談（イメージ）" class="edshot" data-photo="L02" data-place="相談窓口" decoding="async" loading="lazy" src="../../photo/L02.webp"/><p class=""><b class="topic26">担当：小林 弘毅</b><br/>2級FP技能士・証券外務員一種<br/>大手生命保険会社で支社長を経験。FPの立場で公平に、あなたの保険を確認します。</p></div>
+<section aria-live="polite" class="card ed-visual" id="quiz">
+<div class="step-head"><span id="step-no">質問 1 / 3</span><span>押すだけ</span></div>
+<div aria-hidden="true" class="bar"><i id="bar"></i></div>
+<div class="qs" data-q="1">
+<p class="q topic26"><svg aria-hidden="true" class="pict26" data-kind="brief" fill="none" focusable="false" height="46" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.35" viewbox="0 0 48 48" width="46"><path d="M4 14h40v27H4zM16 13V7h16v6M4 22q20 8 40 0"></path><path class="accent26" d="M20 24v7h8v-7"></path></svg>あなたのご年齢は？</p>
+<div class="opts">
+<button class="opt topic26" data-v="40代以下" type="button"><svg aria-hidden="true" class="pict26" data-kind="brief" fill="none" focusable="false" height="46" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.35" viewbox="0 0 48 48" width="46"><path d="M4 14h40v27H4zM16 13V7h16v6M4 22q20 8 40 0"></path><path class="accent26" d="M20 24v7h8v-7"></path></svg>40代以下</button>
+<button class="opt" data-v="50代" type="button">50代</button>
+<button class="opt" data-v="60代前半" type="button">60代前半</button>
+<button class="opt" data-v="60代後半" type="button">60代後半</button>
+<button class="opt" data-v="70代" type="button">70代</button>
+<button class="opt" data-v="80代以上" type="button">80代以上</button>
+</div>
+</div>
+<div class="qs" data-q="2" hidden="">
+<p class="q topic26"><svg aria-hidden="true" class="pict26" data-kind="brief" fill="none" focusable="false" height="46" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.35" viewbox="0 0 48 48" width="46"><path d="M4 14h40v27H4zM16 13V7h16v6M4 22q20 8 40 0"></path><path class="accent26" d="M20 24v7h8v-7"></path></svg>いちばん気がかりなことは？</p>
+<div class="opts">
+<button class="opt topic26" data-v="入院・手術" type="button"><svg aria-hidden="true" class="pict26" data-kind="heart" fill="none" focusable="false" height="46" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.35" viewbox="0 0 48 48" width="46"><path d="M24 42 6 24C-5 7 16-1 24 14 33-1 54 7 42 24Z"></path><path class="accent26" d="M10 24h8l4-7 5 13 4-6h7"></path></svg>入院・手術</button>
+<button class="opt" data-v="がん" type="button">がん</button>
+<button class="opt" data-v="介護・認知症" type="button">介護・認知症</button>
+<button class="opt" data-v="家族に残すお金・お葬式" type="button">家族に残すお金・お葬式</button>
+<button class="opt" data-v="老後のお金・資産づくり" type="button">老後のお金・資産づくり</button>
+<button class="opt" data-v="特にない・わからない" type="button">特にない・わからない</button>
+</div>
+<button class="back" data-back="1" type="button">← ひとつ前に戻る</button>
+</div>
+<div class="qs" data-q="3" hidden="">
+<p class="q topic26"><svg aria-hidden="true" class="pict26" data-kind="shield" fill="none" focusable="false" height="46" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.35" viewbox="0 0 48 48" width="46"><path d="M24 4Q16 9 6 10v12Q6 35 24 44q18-9 18-22V10Q32 9 24 4Z"></path><path class="accent26" d="M15 23l6 6 12-13"></path></svg>いまの保険は？</p>
+<div class="opts">
+<button class="opt topic26" data-v="10年以上前に入ったまま" type="button"><svg aria-hidden="true" class="pict26" data-kind="brief" fill="none" focusable="false" height="46" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.35" viewbox="0 0 48 48" width="46"><path d="M4 14h40v27H4zM16 13V7h16v6M4 22q20 8 40 0"></path><path class="accent26" d="M20 24v7h8v-7"></path></svg>10年以上前に入ったまま</button>
+<button class="opt" data-v="10年以内に入った・見直した" type="button">10年以内に入った・見直した</button>
+<button class="opt" data-v="入っていない" type="button">入っていない</button>
+<button class="opt" data-v="わからない" type="button">わからない</button>
+</div>
+<button class="back" data-back="2" type="button">← ひとつ前に戻る</button>
+</div>
+<div class="result" hidden="" id="result">
+<h2>あなたの確認ポイント</h2>
+<p class="you" id="you"></p>
+<ol class="points" id="points"></ol>
+<p class="extra" id="extra"></p>
+<p class="bridge">この3つの点、あなたの保険ではどうなっているか、担当者が無料でお調べします。</p>
+<div class="ctas">
+<a class="btn btn-line btn-col js-line-result" href="https://lin.ee/5gJWVqG" id="line-result" rel="noreferrer noopener" target="_blank">この結果を担当者に見てもらう（LINE・無料）<small>送信ボタンを押すだけ。返事を読んでから、続けるか決めて大丈夫です</small></a>
+<a class="btn btn-tel btn-col" href="tel:05036964531">話して確かめたい方：電話で聞いてみる（無料）<small>5分だけでも大丈夫です。050-3696-4531（平日9時〜18時・時間外はLINEへ）</small></a>
+<a class="btn btn-family btn-col" href="https://line.me/R/oaMessage/%40375swnrk/?%E5%AE%B6%E6%97%8F%E3%81%A8%E4%B8%80%E7%B7%92%E3%81%AB%E3%83%86%E3%83%AC%E3%83%93%E9%9B%BB%E8%A9%B1%E3%81%A7%E7%9B%B8%E8%AB%87%E3%81%97%E3%81%9F%E3%81%84%E3%81%A7%E3%81%99%E3%80%82%E5%B8%8C%E6%9C%9B%E3%81%AE%E6%97%A5%E6%99%82%EF%BC%9A" id="family-call" rel="noreferrer noopener" target="_blank">ご家族と一緒にテレビ電話で聞く<small>ご自宅から。LINEで日時をご相談ください（無料）</small></a>
+<a class="btn btn-self btn-col js-neo topic26" href="https://neofirst.co.jp/ent2/?param=6155300000" id="neo" rel="noreferrer noopener" target="_blank"><svg aria-hidden="true" class="pict26" data-kind="shield" fill="none" focusable="false" height="46" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.35" viewbox="0 0 48 48" width="46"><path d="M24 4Q16 9 6 10v12Q6 35 24 44q18-9 18-22V10Q32 9 24 4Z"></path><path class="accent26" d="M15 23l6 6 12-13"></path></svg><span class="self-tag">相談なしでOK</span><span>自分で見直してみる<span aria-hidden="true" class="arw">›</span></span><small>保険料を見るだけなら、申し込みにはなりません（第一ネオ生命・第一生命グループ）</small></a>
+</div>
+<p class="note"><b>相談しても、申し込まなくて大丈夫です。</b>こちらからしつこく電話することはありません。ご家族と一緒のご相談もできます。</p>
+<button class="back" id="restart" type="button">← 最初から答え直す</button>
+</div>
+</section>
+<figure class="edition-photo inline-strip"><img alt="紙の資料の整理（イメージ）" class="edshot" data-photo="K04_B" data-place="本文" decoding="async" loading="lazy" src="../../photo/K04_B.webp"/></figure><section aria-labelledby="trust-h" class="trust">
+<h3 id="trust-h">はじめての方へ</h3>
+<ul>
+<li>生命保険・損害保険を取り扱う総合代理店です。生命保険8社・損害保険2社を取り扱っています（2026年11月現在）。</li>
+<li>大手生命保険会社で募集人として長く現場に立ち、支社長も務めた担当者が、直接お答えします。社内の表彰を10回受けた経験を活かし、FP（ファイナンシャルプランナー）の立場で公平に、あなたの保険を確認します。</li>
+<li>LINE・電話・テレビ電話で、ご自宅から相談できます。</li>
+<li>しつこい電話や訪問はしません。</li>
+</ul>
+</section>
+<p class="more">あわせて：<a class="js-tokuten-pdf read26" href="/tokuten/hayawakari-2026.pdf" rel="noopener" target="_blank"><svg aria-hidden="true" class="pict26" data-kind="yen" fill="none" focusable="false" height="46" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.35" viewbox="0 0 48 48" width="46"><path d="M24 4a20 20 0 1 0 .01 0"></path><path class="accent26" d="M15 13l9 12 9-12m-9 12v11m-8-12h16m-16 6h16"></path></svg>「お金と制度の早わかり表 2026年版」（PDF・無料）</a></p>
+<p class="more"><a class="read26" href="/?src=ad_full" id="to-full"><svg aria-hidden="true" class="pict26" data-kind="chat" fill="none" focusable="false" height="46" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.35" viewbox="0 0 48 48" width="46"><path d="M5 6h38v29H24l-13 8v-8H5z"></path><path class="accent26" d="M13 16h22m-22 9h15"></path></svg>詳しい案内ページを見る（相談の方法・無料資料など）</a></p>
+</main>
+<footer>
+<p class="co">ラサール＆パートナーズ株式会社</p>
+<p>保険代理店（生命保険・損害保険）<br/>〒062-0932 北海道札幌市豊平区平岸2条5丁目2番19号<br/>電話 <a href="tel:05036964531">050-3696-4531</a><br/>メール <a href="mailto:info@lasalle2023.com">info@lasalle2023.com</a></p>
+<p><a href="https://lasalle2023.com/" rel="noopener" target="_blank">会社概要（ラサール＆パートナーズ株式会社 ホームページ）</a></p>
+<h2>取扱保険会社</h2>
+<p>生命保険：エヌエヌ生命保険／オリックス生命保険／アクサ生命保険／マニュライフ生命保険／第一ネオ生命／メットライフ生命保険／日本生命保険／はなさく生命保険<br/>損害保険：損害保険ジャパン／あいおいニッセイ同和損害保険</p>
+<p>取扱保険会社の商品でも、お取り扱いできない場合があります。</p>
+<h2>保険商品のご案内にあたって（比較推奨販売の方針）</h2>
+<p>当社は、保障分野ごとに、推奨する保険会社を定めています。推奨保険会社以外の商品をご希望の場合は、担当者または下記までお問い合わせください。</p>
+<div class="rec">
+<table class="vizTable26">
+<tr><th scope="row">生命保険・法人第一分野</th><td>エヌエヌ生命保険／オリックス生命保険／メットライフ生命保険／日本生命保険</td></tr>
+<tr><th scope="row">生命保険・法人第三分野</th><td>オリックス生命保険／メットライフ生命保険</td></tr>
+<tr><th scope="row">生命保険・個人第一分野</th><td>アクサ生命保険／オリックス生命保険／マニュライフ生命保険／メットライフ生命保険／日本生命保険／はなさく生命保険</td></tr>
+<tr><th scope="row">生命保険・個人第三分野</th><td>オリックス生命保険／第一ネオ生命／メットライフ生命保険／日本生命保険／はなさく生命保険</td></tr>
+<tr><th scope="row">損害保険</th><td>損害保険ジャパン／あいおいニッセイ同和損害保険</td></tr>
+</table>
+</div>
+<p class="small">第一分野：死亡保険など　第三分野：医療保険・がん保険など</p>
+<p><b>推奨理由</b><br/>保険料水準・商品特性・お客さまサポート体制の充実等を鑑み、上記の推奨保険会社を分野ごとに選定しています。</p>
+<p><b>インターネット上の募集について</b><br/>インターネット上の非対面による募集については、インターネット申込のシステム提供がある保険会社の商品をご案内しております。該当の保険会社と商品は以下となります。<br/>【生命保険】第一ネオ生命保険会社<br/>＜取扱商品＞（1）ネオdeいりょう（2）ネオdeいりょう健康プロモート（3）ネオdeからだエール（4）認知症保険toスマイル（5）ネオdeがんちりょう（6）ネオde定期（7）ネオde３疾病サポート</p>
+<h2>募集人の権限について</h2>
+<p><b>生命保険</b><br/>当社および当社の募集人は、お客さまと引受保険会社の保険契約締結の媒介を行います。告知受領権および保険契約締結の代理権はありません。</p>
+<p><b>損害保険</b><br/>当社は引受保険会社との委託契約に基づき、保険契約の締結、保険料の領収、保険料領収証の交付、契約の管理業務等の代理業務を行っております。当社とご締結いただいて有効に成立したご契約は、引受保険会社と直接契約されたものとなります。</p>
+<details class="policy">
+<summary>お客さま本位の業務運営に関する宣言</summary>
+<p>当社は、金融庁「顧客本位の業務運営に関する原則」を採択し、お客さまの「最善の利益」を提供するべく、以下のとおり取り組むことを宣言します。</p>
+<p><b>1. お客さま本位の業務運営を社内外に周知し、着実に実行するための取組み</b><br/>お客さまの信頼を得るための営業活動・保全活動を行います。</p>
+<p><b>2. お客さまに最適な商品・サービスをご提供するための取組み</b><br/>お客さまの環境や属性を踏まえてニーズを注意深くヒアリングし、意向把握シートを用いて合致した商品をご提案します。パンフレットなどを用いて分かりやすい説明に努め、情報提供を行います。<br/>適合性の原則に沿った高齢のお客さま、特定保険契約販売への対応（リスクの適切な説明）については、各保険会社の基準に従い、ご家族同席のうえで面談・ご提案を進めます。</p>
+<p><b>3. お客さまへのアフターフォローを適切に行うための取組み</b><br/>保険金・給付金の早急な支払いのため、保全手続きのweb給付請求の推進に努めます。<br/>年に一度、お客さまへの訪問・コール等を行い、ご契約内容についてのご案内を行い、定期的にお客さまフォローを行います。</p>
+<p><b>4. お客さまから寄せられた声を業務運営に生かすための取組み</b><br/>苦情については保険会社へ即日報告・指示を受けつつ、対応は速やかに行います。苦情管理表にて対応進捗管理を行い、お客さまからご納得をいただけるよう優先してフォローを行います。<br/>代理店内で速やかに再発防止策を検討し、保険会社へ報告を行います。</p>
+<p><b>5. お客さま本位を推進するための社員教育、業績評価に関する取組み</b><br/>高度なサービスを提供できる専門的な知識習得のための教育・研修、資格取得に努めます。</p>
+<p><b>お客さま本位の業務運営のための成果指標（KPI）</b><br/>早期脱落・失効契約：お客さまへの定期フォローを推進し、早期脱落・失効を防ぐ（目標 1.0%）<br/>37か月継続率：お客さまサービスに努め、末永く生命保険を継続いただく（目標 95%）</p>
+<p>2024年2月　ラサール＆パートナーズ株式会社</p>
+</details>
+<details class="policy">
+<summary>勧誘方針</summary>
+<p><b>1. コンプライアンスの徹底</b><br/>法令等を遵守するとともに、社会一般の倫理・常識に従って勧誘・販売を行います。コンプライアンスの徹底のための態勢の維持・強化に努め、適切な勧誘・販売を行うための研修等を実施し、お客さまから信頼される人材の育成に努めます。</p>
+<p><b>2. お客さまの情報の保護</b><br/>お客さまの情報については、当社のプライバシーポリシーに則り、適正に取得し、厳重に管理します。</p>
+<p><b>3. お客さま本位の勧誘・販売</b><br/>お客さまのご意向、生命保険に関する知識、ご加入の状況、資産・収入等の状況に十分に配慮して勧誘・販売を行います。外貨建ての保険等、市場リスクを有する商品は、投資経験や知識、受け入れられるリスクの程度にも配慮し、十分にご説明します。未成年のお客さまを被保険者とする場合は、ご契約内容が適正か特に慎重に確認します。ご高齢のお客さまには、より丁寧に勧誘・販売を行います。お客さまにご迷惑をおかけする時間帯や場所、方法で勧誘・販売を行いません。</p>
+<p><b>4. 重要事項についての説明</b><br/>商品の仕組みや特徴等、ご判断に影響を与える重要事項を、正しくご理解いただけるようにご説明します。正しく告知いただけなかった場合には保険金・給付金等をお受け取りいただけない場合があることを十分にご説明します。説明には「契約概要」「注意喚起情報」等、法令・取扱保険会社および当社の規程に則った募集文書を使用します。</p>
+<p><b>5. 誤解の防止</b><br/>お客さまに誤解を与えないように、生命保険とその他の商品を明確に区別して取り扱います。</p>
+<p><b>6. アフターフォロー</b><br/>ご契約後もご安心いただくため、適切なアフターフォローに努めます。</p>
+<p><b>7. 相談窓口</b><br/>ご意見・ご要望がございましたら、当社担当者または下記までご連絡ください。</p>
+<p><b>8. インターネット上の募集について</b><br/>インターネット上の非対面による募集については、インターネット申込のシステム提供がある保険会社の商品をご案内しております。該当の保険会社は第一ネオ生命保険会社です。</p>
+</details>
+<details class="policy">
+<summary>個人情報の取り扱い（プライバシーポリシー）</summary>
+<p>当社は、個人情報の保護に関する法律その他の関連法令・ガイドライン等を遵守して、個人情報を適正に取り扱い、安全管理について適切な措置を講じます。</p>
+<p><b>取得と利用目的</b><br/>業務上必要な範囲で、適法で公正な手段により個人情報を取得し、保険会社から委託を受けた保険募集業務（各種商品やサービスの案内・提供・維持管理と、これに付随する業務）の遂行に必要な範囲で利用します。各保険会社の利用目的は、それぞれのホームページに記載されています。</p>
+<p><b>取得する情報</b><br/>氏名・生年月日・住所・性別・電話番号・職業・健康状態等を、ご記入いただいた書面のほか、電話・LINE等の通信手段を通じて取得します。健康状態などの配慮が必要な情報は、保険募集業務に必要な範囲に限って取り扱います。</p>
+<p><b>安全管理</b><br/>個人データの漏えい・滅失・毀損を防ぐため、取扱規程や実施体制を整え、十分なセキュリティ対策を講じます。</p>
+<p><b>第三者への提供</b><br/>法令に基づく場合など法令で認められた場合を除き、ご本人の同意なく第三者に個人データを提供しません。</p>
+<p><b>取り扱いの委託</b><br/>個人情報の取り扱いを外部に委託する場合は、委託先の管理体制を確認し、適切に監督します。</p>
+<p><b>保存期間</b><br/>利用目的の達成に必要な期間、または法令で定められた期間保存し、不要になった情報は速やかに削除します。</p>
+<p><b>開示・訂正・利用停止等のご請求、お問い合わせ</b><br/>ご本人であることを確認したうえで対応します。下記までご連絡ください。</p>
+<p>ラサール＆パートナーズ株式会社　代表取締役 小林弘毅<br/>北海道札幌市豊平区平岸二条五丁目2番19号</p>
+</details>
+<details class="policy">
+<summary>反社会的勢力に対する基本方針</summary>
+<p>当社は、反社会的勢力とは一切の関係を持たず、不当な要求には毅然として対応し、これを拒絶します。必要に応じて警察や弁護士等の外部専門機関と連携し、組織として対応します。</p>
+</details>
+<details class="policy">
+<summary>ご意見・ご相談・苦情の窓口</summary>
+<p><b>当社の窓口</b><br/>ラサール＆パートナーズ株式会社<br/>電話 <a href="tel:05036964531">050-3696-4531</a>（月曜日〜金曜日 9時〜18時）<br/>メール info@lasalle2023.com<br/>LINEでも受け付けています。</p>
+<p>ご契約内容や保険金・給付金のお支払いについては、ご契約の保険会社の窓口にもご相談いただけます。</p>
+<p><b>保険業界の相談窓口（指定紛争解決機関）</b><br/>保険会社との間で問題が解決しない場合は、次の窓口をご利用いただけます。</p>
+<p>生命保険：一般社団法人 生命保険協会「生命保険相談所」<br/>電話 03-3286-2648（月曜日〜金曜日 9時〜17時、祝日・年末年始を除く）</p>
+<p>損害保険：一般社団法人 日本損害保険協会「そんぽADRセンター」<br/>電話 03-4332-5241（月曜日〜金曜日 9時15分〜17時、祝日・休日・年末年始を除く）</p>
+</details>
+<p style="margin-top:14px">このページは保険選びの入口のご案内です。個別の商品内容・保険料は、各保険会社の資料または相談時にご確認ください。</p>
+</footer>
+<nav aria-label="すぐに相談する" class="dock">
+<div class="in">
+<a class="btn btn-tel btn-col" href="tel:05036964531">📞 電話で聞く<small>平日9〜18時</small></a>
+<a class="btn btn-line btn-col" href="https://lin.ee/5gJWVqG" rel="noreferrer noopener" target="_blank">LINEで聞く<small>24時間OK・返信は平日</small></a>
+</div>
 </nav>
-
-<script>
+</div><script>
 (function(){
   // 経路の目印（広告ごとに ?src=ad_〇〇 を付ける）
   var src = "";
@@ -424,7 +404,5 @@ footer .small{font-size:13px}
 
   show(1);
 })();
-</script>
-<script src="/analytics.js?v=20261113c"></script>
-</body>
+</script><script src="/analytics.js?v=20261113c"></script></body>
 </html>
