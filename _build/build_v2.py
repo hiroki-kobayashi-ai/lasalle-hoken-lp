@@ -565,7 +565,7 @@ V_70 = f'''<section class="view" id="v-over70" data-name="over70">
 {OVER70_NEXT}
 <section class="box" hidden><h2>このあとの流れ</h2><div class="pill-steps">
 <div><b>1</b>いまの内容を送る</div><div><b>2</b>担当がお客さまに合う保険をお調べします</div><div><b>3</b>保険料やパンフレットを、ご希望の方法でご案内します</div><div><b>4</b>ご納得いただけたら、お手続きをご案内します</div></div>
-<p class="callrow">お電話でもどうぞ<br><a href="{TEL}" data-ev="tel_70">050-3696-4531</a><br><span class="note">月〜金 9:00〜18:00</span></p></section>
+<p class="callrow">お電話でもどうぞ<br><a href="{TEL}" data-ev="tel_70">050-3696-4531</a><br><span class="note">平日10:00〜16:00</span></p></section>
 {AFTER_MINI}
 </section>'''
 
@@ -592,7 +592,7 @@ V_SOUDAN = f'''<section class="view" id="v-soudan" data-name="soudan">
 {SOUDAN_FORM}
 <a class="cta line" data-ev="soudan_line" href="{LINE}" target="_blank" rel="noopener noreferrer">LINEで相談する<small>スマホからかんたん</small></a>
 <a class="cta sub" data-ev="soudan_form" href="{FORM}" target="_blank" rel="noopener noreferrer">フォームで相談する</a>
-<p class="callrow">お電話でもどうぞ<br><a href="{TEL}" data-ev="tel_soudan">050-3696-4531</a><br><span class="note">月〜金 9:00〜18:00</span></p>
+<p class="callrow">お電話でもどうぞ<br><a href="{TEL}" data-ev="tel_soudan">050-3696-4531</a><br><span class="note">平日10:00〜16:00</span></p>
 <section class="box"><h2>相談するのは、こんな会社です</h2><p><b>生命保険会社の支社長</b>と<b>信用金庫の支店長</b>が一緒につくった保険代理店です。代表は業歴17年目。国家資格（FP技能士）をもつファイナンシャルプランナーがご相談に乗ります。生命保険も損害保険も扱う乗合代理店なので、あらゆる保険のご相談ができます。<a href="#companies" data-v="companies" class="fp">取扱保険会社一覧 ›</a></p></section>
 </section>'''
 
@@ -645,7 +645,7 @@ V_SONPO = f'''<section class="view" id="v-sonpo" data-name="sonpo">
 <div><b>4</b>お申込みの前に、保険証券・車検証の写真を送ってください（個人の情報は隠してOK）</div><div><b>5</b>スマホで申込みができます。ハンコはいりません</div></div>{REPLY}
 <p class="note">お電話でのお申込みや、お会いしてのお手続きもできます。</p><h2 style="margin-top:14px">写真の送り方</h2>{SEND_PHOTO}</section>
 <a class="cta line" data-ev="sonpo_line" href="{LINE}" target="_blank" rel="noopener noreferrer">LINEで聞いてみる</a>
-<p class="callrow">お電話でもどうぞ<br><a href="{TEL}" data-ev="tel_sonpo">050-3696-4531</a><br><span class="note">月〜金 9:00〜18:00</span></p>
+<p class="callrow">お電話でもどうぞ<br><a href="{TEL}" data-ev="tel_sonpo">050-3696-4531</a><br><span class="note">平日10:00〜16:00</span></p>
 {AFTER_MINI}
 </section>'''
 
